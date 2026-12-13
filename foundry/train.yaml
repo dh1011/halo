@@ -1,0 +1,24 @@
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+dataset: [training.jsonl]
+conversation_field: messages
+assistant_message_template: "<|im_start|>assistant\n"
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj]
+per_device_train_batch_size: 24
+gradient_accumulation_steps: 1
+num_train_epochs: 3
+learning_rate: 0.0001
+warmup_steps: 3
+max_length: 256
+packing: false
+output_dir: adapter
+eval_strategy: "no"
+save_strategy: epoch
+save_total_limit: 3
+save_only_model: true
+logging_steps: 10
+report_to: none
+dataloader_num_workers: 0
+seed: 42

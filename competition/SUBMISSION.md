@@ -1,45 +1,45 @@
-# Submission
-
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
+# Teaching Qwen to build a city from scratch
 
 ## Track
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+- Track: ft-hf
+- Model: Qwen/Qwen3-4B-Instruct-2507
+- Best-use tracks: modal
+- Team lead: @dh1011
+- Branch of the public fork: work
 
 ## What changed and why
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+I used Halo to teach Qwen to choose building projects and set taxes in Micropolis. Scripted games supplied examples of zoning plans that supported a population. Both models chose from the same affordable projects. A shared routine placed the buildings, roads and wires.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+Mean population after 30 years rose from 182.71 to 21,240.10. Each paired test used the same terrain and $20,000 per city. I ran three repeats with greedy decoding on one B200. Training used seed 42, batch size 24 and a 256-token limit. Evaluation used batches of 128 prompts.
+
+| Seed | Original Qwen | Halo Qwen |
+|---|---:|---:|
+| 42 | 204.0625 | 21,580.9375 |
+| 43 | 111.5625 | 21,020.9375 |
+| 44 | 232.5000 | 21,118.4375 |
+
+[Write-up and demo](https://huggingface.co/spaces/yueyhwa/foundry) · [Model](https://huggingface.co/yueyhwa/foundry-qwen3-4b) · [Dataset](https://huggingface.co/datasets/yueyhwa/foundry-micropolis)
 
 ## How to reproduce
 
-```bash
-# the one command from run.command in submission.yaml
-```
+Run in the Halo Blackwell image from the repository root. The paired evaluation took about 4.4 minutes on one B200 with adapter weights staged.
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+```bash
+python -B foundry/evaluate.py --model both
+```
 
 ## What it builds on
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+[Halo](https://github.com/whitecircle/halo/tree/f46dfdbb0bd1217101ed308fd449485d0602d01e), [Qwen3 4B](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507), [MicropolisCore](https://github.com/SimHacker/MicropolisCore/tree/9818f4f7a0b6f65fbc33f3a57aa02555671baf38) and [Qwen3 TTS](https://github.com/QwenLM/Qwen3-TTS) for narration.
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+The original model repeated a shopping-heavy choice. The test fixes the building menu and automates placement. Terrain IDs are distinct, but some opening prompts repeat. The result does not establish broader planning ability.
 
 ## Acknowledgment
 
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
-
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+- Rules read and accepted by: @dh1011, 2026-12-11
